@@ -1,0 +1,21 @@
+services:
+
+  node-server:
+    image: load-balancer-demo-node-server:latest
+
+  python-server:
+    image: load-balancer-demo-python-server:latest
+
+  springboot-server:
+    image: load-balancer-demo-springboot-server:latest
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - node-server
+      - python-server
+      - springboot-server
